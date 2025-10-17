@@ -1,0 +1,427 @@
+/* ==============================================
+   1. 基础重置 (Section 2-105)
+   消除浏览器默认样式，确保跨浏览器一致性
+   ============================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+    /* 一致的字体设置 (Section 2-216) */
+}
+
+/* ==============================================
+   2. 通用容器样式 (Section 2-42)
+   防止水平滚动，确保响应式宽度
+   ============================================== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    /* 大屏幕最大宽度 */
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* ==============================================
+   3. HTML5语义元素样式 (Section 2-141 to 2-168)
+   为语义化标签提供基础样式
+   ============================================== */
+
+/* 头部样式 */
+.site-header {
+    background-color: #6c5ce7;
+    /* 主紫色主题 */
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    /* CSS3阴影效果 (Section 2-183) */
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    /* 响应式换行 */
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    letter-spacing: 0.5px;
+}
+
+/* 导航样式 */
+.main-nav .nav-toggle {
+    display: none;
+    /* 桌面端隐藏汉堡按钮 */
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    /* CSS3圆角 (Section 2-176) */
+    transition: background-color 0.3s ease;
+    /* CSS3过渡效果 (Section 2-194) */
+}
+
+.nav-links a:hover {
+    background-color: #4a40a7;
+    /* 深紫色 hover状态 */
+}
+
+.nav-links.active {
+    display: flex;
+    /* 移动端激活时显示 */
+}
+
+/* 主内容区样式 */
+.site-main {
+    min-height: calc(100vh - 140px);
+    /* 确保页脚在底部 */
+}
+
+/* 页脚样式 */
+.site-footer {
+    background-color: #6c5ce7;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+.site-footer a {
+    color: #a29bfe;
+    text-decoration: none;
+    margin-left: 5px;
+    transition: color 0.3s ease;
+}
+
+.site-footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* ==============================================
+   4. 页面组件样式
+   ============================================== */
+
+/* 按钮样式 (CSS3特性) */
+.btn {
+    display: inline-block;
+    background-color: #6c5ce7;
+    color: white;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 4px;
+    /* 圆角 (Section 2-176) */
+    font-weight: bold;
+    transition: opacity 0.3s ease;
+    /* 透明度过渡 (Section 2-195) */
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    /* 悬停时半透明效果 */
+}
+
+/* 卡片组件样式 */
+.card {
+    background-color: white;
+    border-radius: 8px;
+    /* 圆角 (Section 2-176) */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    /* 阴影效果 (Section 2-183) */
+    padding: 30px;
+    transition: transform 0.3s ease;
+    /* 变换过渡效果 */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    /* 轻微上浮效果 */
+}
+
+/* 图片样式 (优化处理) */
+.optimized-img,
+.team-img {
+    max-width: 100%;
+    height: auto;
+    /* 响应式图片 (Section 2-88) */
+    border-radius: 8px;
+    /* 圆角 */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    /* 阴影 */
+}
+
+/* ==============================================
+   5. 页面区块样式
+   ============================================== */
+
+/* 英雄区样式 */
+.hero {
+    background-color: #74b9ff;
+    color: white;
+    text-align: center;
+    padding: 80px 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    /* 阴影 (Section 2-183) */
+    background-image: linear-gradient(135deg, #74b9ff 0%, #6c5ce7 100%);
+    /* CSS3渐变 (Section 2-180) */
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 服务区块样式 */
+.services {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+}
+
+.services h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #6c5ce7;
+}
+
+.service-cards {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    /* 响应式换行 (Section 2-89) */
+    justify-content: center;
+}
+
+/* 关于区块样式 */
+.about {
+    padding: 60px 0;
+    color: #34495e;
+}
+
+.about h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #6c5ce7;
+}
+
+.about-content {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+    /* 响应式换行 */
+}
+
+/* 联系区块样式 (Task 2: Section 2-283) */
+.contacts {
+    padding: 60px 0;
+    background-color: #f8f9fa;
+}
+
+.contacts h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #6c5ce7;
+}
+
+.contacts-wrapper {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    /* 响应式换行 */
+}
+
+.contact-form,
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+    /* 最小宽度 (Section 2-47) */
+}
+
+.contact-form h3,
+.contact-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    color: #2c3e50;
+}
+
+/* 表单样式 */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #34495e;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    /* 圆角 */
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #6c5ce7;
+    /* 聚焦时边框变色 */
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+    /* CSS3可调整大小 (Section 2-198) */
+    min-height: 120px;
+}
+
+/* 联系信息项样式 */
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: #34495e;
+    line-height: 1.6;
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: #6c5ce7;
+    width: 25px;
+    /* 图标宽度一致 */
+    text-align: center;
+}
+
+/* 地图占位符样式 */
+.map-placeholder img {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    height: auto;
+}
+
+/* ==============================================
+   6. Bootstrap补充样式 (Task 3: Section 2-203 to 2-223)
+   ============================================== */
+.bootstrap-landing {
+    padding: 60px 0;
+}
+
+.bootstrap-landing h2 {
+    color: #6c5ce7;
+    font-size: 2rem;
+}
+
+/* 优化Bootstrap卡片样式 */
+.card {
+    border: none;
+}
+
+/* ==============================================
+   7. 响应式媒体查询 (Section 2-89 to 2-90)
+   适配不同屏幕尺寸
+   ============================================== */
+
+/* 平板设备 (<= 768px) */
+@media screen and (max-width: 768px) {
+    .logo h1 {
+        font-size: 1.5rem;
+        /* 缩小标题 */
+    }
+
+    .main-nav .nav-toggle {
+        display: block;
+        /* 显示汉堡按钮 */
+    }
+
+    .nav-links {
+        display: none;
+        /* 默认隐藏导航链接 */
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background-color: #6c5ce7;
+        padding: 20px;
+        border-radius: 4px;
+        gap: 15px;
+        z-index: 1000;
+        /* 确保在其他内容上方 */
+    }
+
+    .hero h2 {
+        font-size: 2rem;
+        /* 缩小英雄区标题 */
+    }
+
+    .about-content {
+        flex-direction: column;
+        /* 垂直排列 */
+        text-align: center;
+    }
+
+    .contacts-wrapper {
+        gap: 20px;
+        /* 缩小间距 */
+    }
+}
+
+/* 移动设备 (<= 480px) */
+@media screen and (max-width: 480px) {
+    .hero {
+        padding: 60px 0;
+        /* 减少内边距 */
+    }
+
+    .card {
+        padding: 20px;
+        /* 减少卡片内边距 */
+    }
+
+    .site-footer p {
+        font-size: 0.9rem;
+        /* 缩小页脚文本 */
+    }
+
+    .btn {
+        padding: 10px 20px;
+        /* 缩小按钮 */
+        font-size: 0.9rem;
+    }
+}
