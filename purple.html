@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- 视口元标签（移动适配关键 - Section 2-81 to 2-83） -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Standards Demo</title>
+    <!-- 链接样式表（遵循CSS标准 - Section 2-20 to 2-22） -->
+    <link rel="stylesheet" href="purple.css">
+    <!-- Bootstrap CSS（文档推荐框架 - Section 2-203 to 2-223） -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 图标库（确保UI一致性） -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- HTML5语义化头部（Section 2-145 to 2-147） -->
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">
+                <h1>StandardsDemo</h1>
+            </div>
+            <!-- HTML5语义化导航（Section 2-158 to 2-160） -->
+            <nav class="main-nav">
+                <button class="nav-toggle" aria-label="Toggle navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="yes.html">Contacts</a></li>
+                    <li><a href="ok.html">Bootstrap Landing</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HTML5语义化主内容区（Section 2-165 to 2-168） -->
+    <main class="site-main">
+        <!-- 英雄区（使用CSS3特性 - Section 2-174 to 2-196） -->
+        <section id="home" class="hero">
+            <div class="container">
+                <h2>Adaptive Web Design</h2>
+                <p>Built with HTML5/CSS3 (Section 2-23, 2-138) & Web Standards</p>
+                <a href="#services" class="btn">Explore Services</a>
+            </div>
+        </section>
+
+        <!-- 服务区块（响应式布局 - Section 2-89 to 2-90） -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2>Our Services</h2>
+                <div class="service-cards">
+                    <div class="card">
+                        <i class="fas fa-code"></i>
+                        <h3>Semantic HTML5</h3>
+                        <p>Uses &lt;header&gt;, &lt;main&gt;, &lt;footer&gt; (Section 2-141 to 2-168) for clear site
+                            structure.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Responsive CSS3</h3>
+                        <p>Media queries + CSS3 features (border-radius, box-shadow: Section 2-176, 2-183) for
+                            cross-device adaptation.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>W3C Validation</h3>
+                        <p>Clean code checked via W3C Validator (Section 2-79 to 2-85) for cross-browser consistency.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于区块（图片优化 - Section 2-86 to 2-87） -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2>About Us</h2>
+                <div class="about-content">
+                    <img src="https://www.exportb2c.com/wp-content/uploads/2019/01/2019010206422966.png" alt="Our Team" class="team-img"
+                        title="Optimized via TinyPNG (Section 2-87: 30-70% size reduction)">
+                    <p>We follow guidelines from <em>8 Standart of WEB.pdf</em>:
+                        <br>1. Optimize images with TinyPNG (Section 2-86 to 2-87) to reduce load time.
+                        <br>2. Use CSS reset for cross-browser consistency (Section 2-105).
+                        <br>3. Deploy via FTP clients like FileZilla (Section 2-69 to 2-73).
+                        <br>4. Ensure HTML5/CSS3 compliance (Section 2-23, 2-138).
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- HTML5语义化页脚（Section 2-150 to 2-154） -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 StandardsDemo.
+                <!-- W3C验证链接（Section 2-79 to 2-85） -->
+                <a href="https://validator.w3.org/" target="_blank" rel="noopener">Validate Code (W3C)</a> |
+                <!-- FTP部署链接（Section 2-69 to 2-73） -->
+                <a href="https://filezilla-project.org/" target="_blank" rel="noopener">Deploy via FileZilla</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS（交互组件 - Section 2-203） -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <!-- 响应式导航JS（Section 2-89） -->
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>
